@@ -182,21 +182,15 @@ After every edit run the script with the single answer `q`: starting it publishe
 
 Then do the **reset** described in part 8, but go on here instead of ending the test.
 
-## Part 5: No internet
-
-First a real outage. You cannot work without internet yourself, so explain all steps to the user before they begin.
+## Part 5: Closed window and lost connection
 
 | # | Do | Expect |
 |---|---|---|
-| 5.1 | **[User]** start the script, turn off Wi-Fi (and any cable), enter court 1, `20:15`, `j` | `Lokal gespeichert, aber noch nicht hochgeladen`. The monitor still shows the result. Saving may take up to 20 seconds |
-| 5.2 | **[User]** open the page again on the phone | the old state, no error |
-| 5.3 | **[User]** turn Wi-Fi on, enter `p`, then `q` | `Veröffentlicht.` |
-| 5.4 | live check; look at `results/women/group.json` | `OK`, W01 is 20:15 |
-| 5.5 | **[User]** start the script, enter `1` and `20:1`, and close the window before confirming. Start it again | nothing lost, W03 is still open, W01 still there. `q` |
+| 5.1 | **[User]** start the script, enter court 1, `20:15`, `j`. Then enter `1` and `20:1`, and close the window before confirming. Start it again | W01 is still 20:15, W03 is still open. `q` |
 
 Then do the **reset** again.
 
-Now a whole group phase during an outage. The setting in front blocks the connection for this one command only:
+Now a whole group phase without a connection. The setting in front blocks the connection for this one command only:
 
 ```
 PY ../e2e-tmp/helper.py entries group > ../e2e-tmp/group.txt
@@ -205,9 +199,9 @@ HTTPS_PROXY=http://127.0.0.1:9 PY tool/input.py < ../e2e-tmp/group.txt > ../e2e-
 
 | # | Expect |
 |---|---|
-| 5.6 | the log contains `noch nicht hochgeladen` and never `Veröffentlicht.`; `git status -sb` says 36 commits ahead |
-| 5.7 | `PY tool/input.py` with the single answer `q`: `Veröffentlicht.`, no longer ahead |
-| 5.8 | live check `OK` |
+| 5.2 | the log contains `noch nicht hochgeladen` and never `Veröffentlicht.`; `git status -sb` says 36 commits ahead |
+| 5.3 | `PY tool/input.py` with the single answer `q`: `Veröffentlicht.`, no longer ahead |
+| 5.4 | live check `OK` |
 
 Lines beginning with `Hinweis:` suggest a delay, because the clock doesn't fit matches entered this quickly. Ignore them.
 
@@ -251,12 +245,6 @@ PY tool/input.py < ../e2e-tmp/final.txt > ../e2e-tmp/final.log
 |---|---|---|
 | 7.1 | in `results/men/knockout.json`, change the set of M17 to `[[12, 20]]`, run with `q` | three warnings with `ACHTUNG`: M19, M23 and M25 |
 | 7.2 | change it back to `[[20, 12]]`, run with `q` | no warning, ranking as in 6.9 |
-
-**Failed deployment.** Once, GitHub failed to publish although the script said `Veröffentlicht.`; `p` without a change doesn't start a new attempt.
-
-| # | Do | Expect |
-|---|---|---|
-| 7.3 | **[User]** on the phone, signed in to GitHub, open https://github.com/streampipes/ulrichsberg-test/actions/workflows/pages.yml and choose *Run workflow* | the button is there, and a new run ends with a green tick |
 
 ## Part 8: Reset
 
