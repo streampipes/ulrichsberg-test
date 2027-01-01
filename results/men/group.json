@@ -1,4 +1,3 @@
 {
-  "M01": {"teams": ["B4", "B5"], "best_of": 1, "points": 20, "sets": [[20, 17]]},
-  "M02": {"teams": ["B1", "B3"], "best_of": 1, "points": 20, "forfeit": true, "winner": 1}
+  "M01": {"teams": ["B4", "B5"], "best_of": 1, "points": 20, "sets": [[20, 17]]}
 }
