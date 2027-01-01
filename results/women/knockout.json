@@ -8,5 +8,6 @@
   "W27": {"sets": [[20, 12]], "teams": ["B4", "A4"], "best_of": 1, "points": 20},
   "W28": {"sets": [[20, 12]], "teams": ["B3", "A3"], "best_of": 1, "points": 20},
   "W29": {"sets": [[15, 10], [10, 15], [15, 12]], "teams": ["A2", "B2"], "best_of": 3, "points": 15},
-  "W30": {"sets": [[20, 12]], "teams": ["A5", "B5"], "best_of": 1, "points": 20}
+  "W30": {"sets": [[20, 12]], "teams": ["A5", "B5"], "best_of": 1, "points": 20},
+  "W31": {"sets": [[15, 10], [10, 15], [15, 12]], "teams": ["B1", "A1"], "best_of": 3, "points": 15}
 }
