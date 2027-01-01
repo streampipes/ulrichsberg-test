@@ -1,5 +1,5 @@
 {
-  "M17": {"sets": [[20, 12]], "teams": ["B2", "A3"], "best_of": 1, "points": 20},
+  "M17": {"sets": [[12, 20]], "teams": ["B2", "A3"], "best_of": 1, "points": 20},
   "M18": {"sets": [[20, 12]], "teams": ["A2", "B3"], "best_of": 1, "points": 20},
   "M19": {"sets": [[15, 10], [10, 15], [15, 12]], "teams": ["A1", "B2"], "best_of": 3, "points": 15},
   "M21": {"sets": [[15, 10], [10, 15], [15, 12]], "teams": ["B1", "A2"], "best_of": 3, "points": 15},
